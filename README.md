@@ -1,47 +1,143 @@
 # GrammarLens
 
-A grammar and spelling checker built for an NLP course project. Paste any English text and it marks spelling, grammar and style problems, with a one-click fix for each.
+GrammarLens is an English grammar, spelling, and writing-style checker built as an NLP course project. It identifies common writing mistakes, explains detected issues, and provides one-click corrections.
 
-Live demo: https://grammarlens-red.vercel.app/
+**Live Demo:** https://grammarlens-red.vercel.app/
 
 ## Features
 
-- Spelling check with pyspellchecker plus a list of common misspellings
-- 18 grammar rule groups: a / an by sound, subject-verb agreement, confused words (their / there, its / it's), verb forms, double negatives, punctuation and spacing, and more
-- Style hints: filler words, wordy phrases, cliches, passive voice
+### Grammar and Spelling
+- Spelling detection using `pyspellchecker` and a custom list of common misspellings.
+- 18 grammar rule groups covering:
+  - A / an usage by sound
+  - Subject-verb agreement
+  - Confused words (their / there, its / it's)
+  - Verb forms and tenses
+  - Double negatives
+  - Punctuation and spacing
+  - Other common grammar mistakes
+- One-click fixes and a Fix All option.
+
+### Writing Style
+- Filler word detection
+- Wordy phrase suggestions
+- Cliché detection
+- Passive voice hints
 - Flesch readability score
-- Highlighted preview, Fix all, Copy text, history and analytics
-- Sign in and sign up screens (browser-only demo)
-## Chrome extension
 
-The `extension` folder holds a Chrome extension that uses the live GrammarLens API.
-It has a toolbar popup, a button to check the text selected on a page, and a
-right-click menu item called Check with GrammarLens.
+### Web Application
+- Highlighted text preview
+- Grammar and spelling issue list
+- Copy corrected text
+- History and analytics
+- Browser-based demo sign-in and sign-up screens
 
-To try it: open chrome://extensions, turn on Developer mode, press Load unpacked
-and choose the `extension` folder.
-## How it works
+### Chrome Extension
 
-The engine (`engine.py`) is rule based. It uses regular expressions and a dictionary lookup, so every result can be explained. `main.py` exposes it through FastAPI, and `public/index.html` is the front end.
+The `extension` folder contains a Chrome extension connected to the live GrammarLens API.
+
+Features include:
+- Toolbar popup for checking text.
+- Right-click context menu option: **Check with GrammarLens**.
+- Floating GrammarLens panel on supported text fields and editable areas.
+- Suggestions and one-click fixes.
+- Fixes powered by the live API.
+
+**Install the extension:**
+1. Open `chrome://extensions` in Chrome.
+2. Enable Developer mode.
+3. Click **Load unpacked**.
+4. Select the project's `extension` folder.
+
+## How It Works
+
+GrammarLens uses a rule-based NLP engine.
+
+- `engine.py` — grammar, spelling, and style analysis.
+- `main.py` — FastAPI backend and API endpoints.
+- `public/index.html` — web application frontend.
+- `extension/` — Chrome extension files.
+- `test_engine.py` — engine evaluation and regression tests.
+
+The API endpoint used by the application and extension is:
+
+`https://grammarlens-red.vercel.app/api/check`
+
+The backend includes CORS support so the Chrome extension can communicate with the API.
 
 ## Evaluation
 
-I wrote 55 test sentences and measured precision, recall and F1 with `test_engine.py`. All three scored 1.00. The test sentences were written for the rules themselves, so this score is optimistic. A fair test would use an outside dataset such as JFLEG or CoNLL-2014.
+The engine was evaluated using a custom set of 55 test sentences.
+
+| Metric | Result |
+|---|---:|
+| True Positives | 47 |
+| False Positives | 0 |
+| False Negatives | 0 |
+| Precision | 1.00 |
+| Recall | 1.00 |
+| F1 Score | 1.00 |
+
+An additional 10 regression tests cover common verb-form and subject-verb agreement errors.
+
+**Note:** These test sentences were designed around the implemented rules, so the results are optimistic. A more independent evaluation should use an external dataset such as JFLEG or CoNLL-2014.
+
+Run the tests with:
+
+```bash
+python test_engine.py
+```
 
 ## Limitations
 
-- Rules match patterns and do not understand context, so a real word used wrongly (form instead of from) is not caught.
-- Login is stored in the browser only. A real login needs a database.
+- The rule-based engine relies on patterns and does not fully understand context.
+- It may not detect a correctly spelled word used in the wrong context, such as `form` instead of `from`.
+- Sign-in and sign-up are browser-only demos and do not use a real authentication database.
+- Grammar suggestions may occasionally overlap.
 
-## Run locally
+## Run Locally
 
-    python -m venv venv
-    venv\Scripts\Activate.ps1
-    pip install -r requirements.txt
-    uvicorn main:app --reload
+Create and activate a virtual environment:
 
-Then open http://127.0.0.1:8000
+```bash
+python -m venv venv
+venv\Scripts\Activate.ps1
+```
 
-## Tech stack
+Install dependencies:
 
-Python, FastAPI, pyspellchecker, HTML, CSS, JavaScript. Deployed on Vercel.
+```bash
+pip install -r requirements.txt
+```
+
+Start the backend:
+
+```bash
+python -m uvicorn main:app --reload
+```
+
+Open the application:
+
+`http://127.0.0.1:8000`
+
+API health check:
+
+`http://127.0.0.1:8000/api/health`
+
+## Tech Stack
+
+- Python
+- FastAPI
+- pyspellchecker
+- Regular Expressions
+- HTML
+- CSS
+- JavaScript
+- Chrome Extension APIs
+- Vercel
+
+## Deployment
+
+The web application and API are deployed on Vercel.
+
+**Live URL:** https://grammarlens-red.vercel.app/
