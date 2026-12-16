@@ -1,3 +1,4 @@
+
 from engine import analyze
 
 LONG = ("We went to the market early in the morning because we needed fresh bread, ripe fruit, "
@@ -5,7 +6,6 @@ LONG = ("We went to the market early in the morning because we needed fresh brea
         "for the weekend, and then we walked home slowly while talking about school, music, "
         "travel, and the wonderful plans for next summer.")
 
-# (text, list of texts that SHOULD be flagged)
 TESTS = [
     ("i have a apple.", ["i", "a"]),
     ("This is teh best day.", ["teh"]),
@@ -64,20 +64,36 @@ TESTS = [
     ("Do you like tea?", []),
 ]
 
+NEW_TESTS = [
+    ("She has went home.", "gone"),
+    ("He will goes there.", "go"),
+    ("I am make dinner.", "making"),
+    ("They is playing.", "are"),
+    ("He have a car.", "has"),
+    ("There is many books.", "are"),
+    ("She do not like tea.", "does"),
+    ("I has finished work.", "have"),
+    ("He was go to school.", "going"),
+    ("She have ate food.", "eaten"),
+]
+
 tp = fp = fn = 0
+
 for text, expected in TESTS:
     found = [i["text"] for i in analyze(text)["issues"]]
     exp = list(expected)
+
     for f in found:
         if f in exp:
             tp += 1
             exp.remove(f)
         else:
             fp += 1
-            print(f"  FALSE POSITIVE: '{f}' in: {text[:60]}")
+            print(f"FALSE POSITIVE: '{f}' in: {text[:60]}")
+
     for e in exp:
         fn += 1
-        print(f"  MISSED: '{e}' in: {text[:60]}")
+        print(f"MISSED: '{e}' in: {text[:60]}")
 
 precision = tp / (tp + fp) if tp + fp else 0
 recall = tp / (tp + fn) if tp + fn else 0
@@ -91,3 +107,10 @@ print(f"False negatives: {fn}")
 print(f"Precision: {precision:.2f}")
 print(f"Recall   : {recall:.2f}")
 print(f"F1 score : {f1:.2f}")
+
+print("\n--- NEW RULE TESTS ---")
+for sentence, expected in NEW_TESTS:
+    result = analyze(sentence)
+    suggestions = [item["suggestion"] for item in result["issues"]]
+    status = "PASS" if any(expected in str(s) for s in suggestions) else "CHECK"
+    print(f"{status}: {sentence} -> {suggestions}")
