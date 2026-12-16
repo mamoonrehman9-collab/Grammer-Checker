@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GrammarLens</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="34" height="34">
+    <div><b>GrammarLens</b><small>Grammar and spelling checker</small></div>
+  </header>
+
+  <textarea id="input" placeholder="Type or paste text here..."></textarea>
+  <div class="row">
+    <button id="checkBtn" class="primary">Check text</button>
+    <button id="selBtn">Use page selection</button>
+    <button id="fixAllBtn">Fix all</button>
+    <button id="copyBtn">Copy</button>
+    <span id="count">0 / 5000</span>
+  </div>
+  <div id="msg"></div>
+
+  <div class="stats">
+    <div><b id="sWords">0</b><small>Words</small></div>
+    <div class="sp"><b id="sSpell">0</b><small>Spelling</small></div>
+    <div class="gr"><b id="sGram">0</b><small>Grammar</small></div>
+    <div class="st"><b id="sStyle">0</b><small>Style</small></div>
+  </div>
+  <div id="read" class="read"></div>
+  <div id="preview" class="preview"></div>
+  <div id="issues" class="issues"></div>
+
+  <footer>Text is sent to the GrammarLens server to be checked.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

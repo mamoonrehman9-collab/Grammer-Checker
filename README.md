@@ -12,7 +12,14 @@ Live demo: https://grammarlens-red.vercel.app/
 - Flesch readability score
 - Highlighted preview, Fix all, Copy text, history and analytics
 - Sign in and sign up screens (browser-only demo)
+## Chrome extension
 
+The `extension` folder holds a Chrome extension that uses the live GrammarLens API.
+It has a toolbar popup, a button to check the text selected on a page, and a
+right-click menu item called Check with GrammarLens.
+
+To try it: open chrome://extensions, turn on Developer mode, press Load unpacked
+and choose the `extension` folder.
 ## How it works
 
 The engine (`engine.py`) is rule based. It uses regular expressions and a dictionary lookup, so every result can be explained. `main.py` exposes it through FastAPI, and `public/index.html` is the front end.
